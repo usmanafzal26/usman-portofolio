@@ -1,0 +1,28 @@
+---
+import SectionHead from './SectionHead.astro';
+import Icon from './Icon.astro';
+import { nav } from '../data/site.js';
+---
+
+<section id="overview" class="section" aria-labelledby="overview-title">
+  <div class="container">
+    <SectionHead
+      label="Explore"
+      id="overview-title"
+      title="Everything in one place, one page at a time."
+      lead="Pick a page to dig into my background, skills, projects and experience."
+    />
+    <div class="pg-grid" data-stagger>
+      {nav.filter((n) => n.id !== 'contact').map((n, i) => (
+        <div data-item>
+          <a class="card pg-card glow-border" href={n.path} data-tilt="5">
+            <span class="num">0{i + 1}</span>
+            <h3>{n.label}</h3>
+            <p>{n.desc}</p>
+            <span class="more">Open <Icon name="arrow" class="icon-arrow" /></span>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

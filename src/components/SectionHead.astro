@@ -1,0 +1,11 @@
+---
+// tag: use "h1" for the first heading on an inner page, "h2" otherwise.
+const { label, title, lead, tag = 'h2', id = `${label.toLowerCase()}-title` } = Astro.props;
+const Tag = tag;
+---
+
+<div class="section-head" data-reveal>
+  <p class="eyebrow">{label}</p>
+  <Tag class="section-title" id={id}>{title}</Tag>
+  {lead && <p class="section-lead">{lead}</p>}
+</div>

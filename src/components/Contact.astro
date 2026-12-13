@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import ContactForm from './ContactForm.astro';
+import { site, contact } from '../data/site.js';
+import { isPlaceholderUrl } from '../utils.js';
+
+// withForm: show the message form (contact page). Otherwise show a button to it (home page).
+const { tag = 'h2', withForm = false } = Astro.props;
+const H = tag;
+const anyPlaceholder = [site.email, site.linkedin, site.github].some(isPlaceholderUrl);
+---
+
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="container">
+    <p class="eyebrow" data-reveal>Contact</p>
+    <H id="contact-title" data-reveal>
+      {contact.heading}{' '}<span class="gradient-text">{contact.accent}</span>
+    </H>
+
+    {withForm ? (
+      <ContactForm />
+    ) : (
+      <p class="contact-send" data-reveal>
+        <a class="btn btn-primary btn-lg" href="/contact">Send a message <Icon name="arrow" class="icon-arrow" /></a>
+      </p>
+    )}
+
+    <div class="contact-links" data-reveal>
+      <a class="btn" href={site.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" /> LinkedIn</a>
+      <a class="btn" href={site.github} target="_blank" rel="noopener noreferrer"><Icon name="github" /> GitHub</a>
+    </div>
+
+    {anyPlaceholder && (
+      <p class="dev-note" data-reveal>
+        <strong>Placeholder links.</strong> Email, LinkedIn or GitHub still use template values. Edit <code>src/data/site.js</code> — this notice disappears automatically once all three are real.
+      </p>
+    )}
+  </div>
+</section>

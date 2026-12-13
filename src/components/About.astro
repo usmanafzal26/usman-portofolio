@@ -1,0 +1,40 @@
+---
+import SectionHead from './SectionHead.astro';
+import { principles, about } from '../data/site.js';
+import { md } from '../utils.js';
+---
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container">
+    <SectionHead label="About" title={about.title} tag="h1" />
+
+    <div class="about-grid">
+      <div class="prose" data-reveal>
+        {about.paragraphs.map((p) => <p set:html={md(p)} />)}
+      </div>
+
+      <dl class="facts" data-stagger>
+        {about.facts.map(([k, v]) => (
+          <div data-item>
+            <div class="card fact" data-tilt="4">
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="principles" data-stagger>
+      {principles.map((p, i) => (
+        <div data-item>
+          <article class="card principle" data-tilt="4">
+            <span class="num">0{i + 1}</span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </article>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

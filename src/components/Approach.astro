@@ -1,0 +1,50 @@
+---
+import SectionHead from './SectionHead.astro';
+import Icon from './Icon.astro';
+import { approach } from '../data/site.js';
+---
+
+<section id="approach" class="section" aria-labelledby="approach-title">
+  <div class="container">
+    <SectionHead
+      label="Approach"
+      title="How I work through a technical problem."
+      lead="Five steps, repeated. Select any step to see what it means and how it played out in the AIX monitoring project."
+    />
+
+    <div class="flow" data-flow data-reveal>
+      <div class="flow-line" aria-hidden="true"></div>
+      {approach.map((s, i) => (
+        <button
+          type="button"
+          class="step"
+          data-step
+          data-title={s.title}
+          data-text={s.text}
+          data-applied={s.applied}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          <span class="n">0{i + 1}</span>
+          <h3>{s.short}</h3>
+          <small>{s.title}</small>
+        </button>
+      ))}
+    </div>
+
+    <p class="loop-note" data-reveal>
+      <Icon name="loop" /> Improvement feeds straight back into understanding the next problem.
+    </p>
+
+    <div class="card applied" data-reveal aria-live="polite">
+      <div>
+        <p class="lab">The principle</p>
+        <h4 data-flow-title>{approach[0].title}</h4>
+        <p data-flow-text>{approach[0].text}</p>
+      </div>
+      <div>
+        <p class="lab">In the AIX monitoring project</p>
+        <p data-flow-applied>{approach[0].applied}</p>
+      </div>
+    </div>
+  </div>
+</section>

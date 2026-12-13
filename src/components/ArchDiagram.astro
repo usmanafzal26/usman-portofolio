@@ -1,0 +1,33 @@
+---
+import { phify } from '../utils.js';
+
+// Interactive flow diagram. Click / focus a step to read what it does.
+// Behaviour lives in src/scripts/motion.js (initArch).
+const { nodes, label = 'Architecture', wide = false } = Astro.props;
+---
+
+<div class:list={['arch', { wide }]} data-arch style={`--n:${nodes.length}`}>
+  <p class="arch-cap">{label} · select a step</p>
+  <ol class="arch-flow">
+    {nodes.map((n, i) => (
+      <li class="arch-item">
+        <button
+          type="button"
+          class="arch-node"
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          data-title={n.title}
+          data-detail={n.detail}
+        >
+          <span class="idx">0{i + 1}</span>
+          <strong>{n.title}</strong>
+          <small>{n.sub}</small>
+        </button>
+        {i < nodes.length - 1 && <span class="arch-link" aria-hidden="true" />}
+      </li>
+    ))}
+  </ol>
+  <div class="arch-detail" aria-live="polite">
+    <h4 data-arch-title>{nodes[0].title}</h4>
+    <p data-arch-text set:html={phify(nodes[0].detail)} />
+  </div>
+</div>

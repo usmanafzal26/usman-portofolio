@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import PageNext from '../components/PageNext.astro';
+import Certifications from '../components/Certifications.astro';
+import { nav } from '../data/site.js';
+const meta = nav.find((n) => n.id === 'certifications');
+---
+
+<Layout
+  title={meta.title}
+  description={meta.description}
+  path={meta.path}
+  crumbs={[{ name: 'Home', path: '/' }, { name: meta.label, path: meta.path }]}
+>
+  <Nav />
+  <main id="main">
+    <Certifications />
+  </main>
+  <PageNext current="certifications" />
+  <Footer />
+</Layout>

@@ -1,0 +1,14 @@
+---
+import { site, nav } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© {year} {site.name}. Built with Astro &amp; GSAP.</p>
+    <nav aria-label="Footer" style="display:flex;gap:1.2rem;flex-wrap:wrap">
+      <a href="/">Home</a>
+      {nav.map((n) => <a href={n.path}>{n.label}</a>)}
+    </nav>
+  </div>
+</footer>

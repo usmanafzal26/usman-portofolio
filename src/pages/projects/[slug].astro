@@ -1,0 +1,106 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import ArchDiagram from '../../components/ArchDiagram.astro';
+import { projects, getProject } from '../../data/projects.js';
+import { phify } from '../../utils.js';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const p = getProject(slug);
+const i = projects.findIndex((x) => x.slug === slug);
+const prev = projects[(i - 1 + projects.length) % projects.length];
+const next = projects[(i + 1) % projects.length];
+
+const rowLabel = { done: 'Done', planned: 'Planned', development: 'In development', idea: 'Idea' };
+const rowClass = { done: 'badge-done', planned: 'badge-violet', development: 'badge-amber', idea: 'badge-idea' };
+---
+
+<Layout
+  title={`${p.title} — Usman Afzal`}
+  description={p.summary}
+  path={`/projects/${p.slug}`}
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects' }, { name: p.title, path: `/projects/${p.slug}` }]}
+>
+  <Nav />
+  <main id="main">
+    <header class="case-hero">
+      <div class="container">
+        <a class="back" href="/projects"><Icon name="arrow" /> All projects</a>
+        <div><StatusBadge status={p.status} /></div>
+        <h1>{p.title}</h1>
+        <p class="lead">{p.summary}</p>
+        <div class="case-meta" aria-label="Technologies">
+          {p.tech.map((t) => <span class="chip" set:html={phify(t)} />)}
+        </div>
+        <div class="row-actions" style="margin-top:1.8rem">
+          {p.repo ? (
+            <a class="btn" href={p.repo} target="_blank" rel="noopener noreferrer"><Icon name="github" /> Source on GitHub</a>
+          ) : (
+            <span class="btn is-disabled" aria-disabled="true"><Icon name="github" /> GitHub link coming soon</span>
+          )}
+        </div>
+      </div>
+    </header>
+
+    <div class="container case-body">
+      <section class="case-sec" data-reveal aria-labelledby="ov">
+        <p class="eyebrow">Overview</p>
+        <h2 id="ov">The problem and the approach</h2>
+        <div class="case-two">
+          <div class="card"><h3>Problem</h3><p>{p.problem}</p></div>
+          <div class="card"><h3>Solution</h3><p>{p.solution}</p></div>
+        </div>
+        <div class="card case-box" style="margin-top:1.1rem"><h3>Objective</h3><p>{p.objective}</p></div>
+      </section>
+
+      <section class="case-sec" data-reveal aria-labelledby="ar">
+        <p class="eyebrow">Architecture</p>
+        <h2 id="ar">{p.flowLabel}</h2>
+        <div class="card case-box"><ArchDiagram nodes={p.flow} label={p.flowLabel} wide /></div>
+      </section>
+
+      <section class="case-sec" data-reveal aria-labelledby="sc">
+        <p class="eyebrow">Visual</p>
+        <h2 id="sc">Screenshot</h2>
+        <div class="shot" role="img" aria-label="Screenshot placeholder">
+          <div><Icon name="image" /><span set:html={phify(p.screenshot)} /></div>
+        </div>
+      </section>
+
+      <section class="case-sec" data-reveal aria-labelledby="co">
+        <p class="eyebrow">Contribution &amp; outcome</p>
+        <h2 id="co">What I did, and what came of it</h2>
+        <div class="case-two">
+          <div class="card"><h3>My contribution</h3><p set:html={phify(p.contribution)} /></div>
+          <div class="card"><h3>Outcome</h3><p set:html={phify(p.outcome)} /></div>
+        </div>
+      </section>
+
+      <section class="case-sec" data-reveal aria-labelledby="rm">
+        <p class="eyebrow">{p.roadmapTitle}</p>
+        <h2 id="rm">{p.status === 'real' ? 'What was delivered' : 'Where this project stands'}</h2>
+        <ul class="checklist">
+          {p.roadmap.map((r) => (
+            <li>
+              <span set:html={phify(r.label)} />
+              <span class={`badge ${rowClass[r.status]}`}>{rowLabel[r.status]}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <nav class="case-nav" aria-label="More projects">
+        <a class="card" href={`/projects/${prev.slug}`}><small>← Previous</small><strong>{prev.title}</strong></a>
+        <a class="card" href={`/projects/${next.slug}`}><small>Next →</small><strong>{next.title}</strong></a>
+      </nav>
+    </div>
+  </main>
+  <Footer />
+</Layout>

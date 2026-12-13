@@ -1,0 +1,104 @@
+---
+import Icon from './Icon.astro';
+import { site, hero } from '../data/site.js';
+import { md } from '../utils.js';
+
+const words1 = hero.line1;
+const words2 = hero.line2;
+---
+
+<section id="top" class="hero" data-section aria-labelledby="hero-title">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="orb orb-1" data-parallax="-14" aria-hidden="true"></div>
+  <div class="orb orb-2" data-parallax="10" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="pill" data-hero="pill">
+        <span class="dot" aria-hidden="true"></span>
+        {hero.badge}
+      </p>
+
+      <h1 class="hero-title" id="hero-title">
+        <span class="line">
+          {words1.map((w, i) => (<><span class="w"><span>{w}</span></span>{i < words1.length - 1 ? ' ' : ''}</>))}
+        </span>
+        <span class="line">
+          {words2.map((w, i) => (<><span class="w"><span class="gradient-text">{w}</span></span>{i < words2.length - 1 ? ' ' : ''}</>))}
+        </span>
+      </h1>
+
+      <p class="hero-sub" data-hero="sub"><Fragment set:html={md(hero.intro)} /></p>
+
+      <div class="hero-cta" data-hero="cta">
+        <a class="btn btn-primary btn-lg" href="/projects">Explore Projects <Icon name="arrow" class="icon-arrow" /></a>
+        <a class="btn btn-lg" href="/contact">Contact Me</a>
+      </div>
+
+      <div class="hero-meta" data-hero="meta">
+        <div class="socials">
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Usman Afzal on LinkedIn"><Icon name="linkedin" /></a>
+          <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="Usman Afzal on GitHub"><Icon name="github" /></a>
+          <a href={`mailto:${site.email}`} aria-label="Email Usman Afzal"><Icon name="mail" /></a>
+        </div>
+        <p class="positioning" aria-label="Focus areas">
+          {site.positioning.map((p) => <span>{p}</span>)}
+        </p>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="false">
+      <span class="chip-float cf-1">IBM AIX</span>
+      <span class="chip-float cf-2">Python</span>
+      <span class="chip-float cf-3">RHEL</span>
+      <span class="chip-float cf-4 learn">AWS · learning</span>
+
+      <figure class="pipeline" style="margin:0">
+        <div class="pipeline-bar"><i></i><i></i><i></i><span>metrics-pipeline</span></div>
+        <svg viewBox="0 0 520 340" role="img" aria-label="Illustration: collector scripts on AIX hosts send metrics to a central RHEL server running Prometheus, which feeds Grafana in Podman.">
+
+          <!-- AIX hosts -->
+          {[40, 140, 240].map((y, i) => (
+            <g>
+              <rect class="node-box" x="14" y={y} width="124" height="62" rx="6" />
+              <circle class="node-led" cx="30" cy={y + 18} r="3.5" />
+              <text class="t-strong" x="44" y={y + 22}>AIX host</text>
+              <text x="28" y={y + 44}>collector script</text>
+            </g>
+          ))}
+
+          <!-- flows to RHEL -->
+          <path class="flow-path" d="M138 71 C 175 71, 165 171, 202 171" />
+          <path class="flow-path b" d="M138 171 L 202 171" />
+          <path class="flow-path" d="M138 271 C 175 271, 165 171, 202 171" />
+
+          <!-- RHEL -->
+          <rect class="node-box rhel" x="202" y="106" width="120" height="130" rx="6" />
+          <text class="t-strong" x="262" y="136" text-anchor="middle">RHEL</text>
+          <text x="262" y="154" text-anchor="middle">Prometheus stack</text>
+          <g fill="none" style="stroke:rgba(var(--c3-rgb),.55)" stroke-width="1">
+            <rect x="222" y="170" width="80" height="12" rx="2" /><rect x="222" y="190" width="80" height="12" rx="2" /><rect x="222" y="210" width="80" height="12" rx="2" />
+          </g>
+          <circle class="node-led" cx="292" cy="176" r="2.5" /><circle class="node-led" cx="292" cy="196" r="2.5" /><circle class="node-led" cx="292" cy="216" r="2.5" />
+
+          <!-- flow to Grafana -->
+          <path class="flow-path b" d="M322 171 L 386 171" />
+
+          <!-- Grafana -->
+          <rect class="node-box graf" x="386" y="106" width="124" height="130" rx="6" />
+          <text class="t-strong" x="448" y="132" text-anchor="middle">Grafana</text>
+          <polyline class="spark" points="400,214 418,196 434,204 452,176 470,188 486,158 498,166" />
+          <line x1="400" y1="222" x2="498" y2="222" style="stroke:rgba(var(--c1-rgb),.25)" />
+          <rect x="396" y="248" width="112" height="26" rx="4" style="fill:rgba(var(--c1-rgb),.09);stroke:rgba(var(--c1-rgb),.5)" />
+          <text x="452" y="265" text-anchor="middle" style="fill:var(--c1)">in Podman</text>
+        </svg>
+        <figcaption class="pipeline-foot">
+          <span>Illustrative diagram</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#overview" aria-label="Scroll to explore"><i></i>Scroll</a>
+</section>

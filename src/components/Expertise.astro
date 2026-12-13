@@ -1,0 +1,33 @@
+---
+import SectionHead from './SectionHead.astro';
+import Icon from './Icon.astro';
+import { skillGroups } from '../data/site.js';
+---
+
+<section id="expertise" class="section" aria-labelledby="expertise-title">
+  <div class="container">
+    <SectionHead
+      label="Expertise"
+      title="Technical expertise."
+      tag="h1"
+      lead="The tools and technologies I work with across systems, cloud, DevOps, automation and monitoring."
+    />
+
+    <div class="skill-grid" data-stagger>
+      {skillGroups.map((g) => (
+        <div data-item>
+          <article class="card skill-card glow-border" data-tilt="5">
+            <div class="head">
+              <span class="ico"><Icon name={g.icon} /></span>
+              <h3>{g.title}</h3>
+            </div>
+            <p class="blurb">{g.blurb}</p>
+            <ul class="skill-list">
+              {g.items.map((s) => <li class="skill">{s.name}</li>)}
+            </ul>
+          </article>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

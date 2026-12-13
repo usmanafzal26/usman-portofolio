@@ -1,0 +1,7 @@
+---
+import { statusMeta } from '../data/projects.js';
+const { status } = Astro.props;
+const m = statusMeta[status];
+---
+
+<span class={`badge badge-${m.tone}`}>{m.label}</span>

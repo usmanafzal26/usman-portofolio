@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout title="404 — Page not found · Usman Afzal" description="This page could not be found." path="/404" noindex>
+  <Nav />
+  <main id="main" class="nf">
+    <div class="container">
+      <p class="code gradient-text" aria-hidden="true">404</p>
+      <h1>This route isn’t deployed.</h1>
+      <p>The page you’re looking for doesn’t exist or has moved. Let’s get you back to something that works.</p>
+      <div class="term" aria-hidden="true">
+        <div><b>$</b> curl -I /this-page</div>
+        <div class="e">HTTP/2 404 Not Found</div>
+        <div><b>$</b> cd /home <span class="cur"></span></div>
+      </div>
+      <div class="hero-cta" style="justify-content:center;margin-top:2.2rem">
+        <a class="btn btn-primary btn-lg" href="/">Back to home <Icon name="arrow" class="icon-arrow" /></a>
+        <a class="btn btn-lg" href="/projects">View projects</a>
+      </div>
+    </div>
+  </main>
+</Layout>

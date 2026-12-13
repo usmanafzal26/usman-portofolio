@@ -1,0 +1,52 @@
+---
+import { nav } from '../data/site.js';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (p) => path === p || path.startsWith(`${p}/`);
+---
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/" aria-label="Usman Afzal — home">
+      <span class="brand-mark" aria-hidden="true">UA</span>
+      <span class="brand-name">Usman Afzal</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      {nav.map((n) => <a href={n.path} aria-current={isCurrent(n.path) ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+      <Icon name="sun" class="i-sun" /><Icon name="moon" class="i-moon" />
+    </button>
+
+    <a class="btn btn-sm nav-cta" href="/contact">
+      Let’s talk <Icon name="arrow" class="icon-arrow" />
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Toggle navigation menu"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+
+<div id="mobile-menu" class="mobile-menu" inert>
+  <nav aria-label="Mobile">
+    {nav.map((n, i) => (
+      <a class="m-link" href={n.path} aria-current={isCurrent(n.path) ? 'page' : undefined}>
+        {n.label} <small>0{i + 1}</small>
+      </a>
+    ))}
+  </nav>
+  <a class="btn btn-primary" href="/contact">Contact me <Icon name="arrow" class="icon-arrow" /></a>
+</div>

@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { nav } from '../data/site.js';
+const { current } = Astro.props;
+const i = nav.findIndex((n) => n.id === current);
+const next = nav[i + 1];
+---
+
+{next && (
+  <div class="container page-next-wrap">
+    <a class="card page-next glow-border" href={next.path}>
+      <span><small>Next</small><strong>{next.label}</strong><em>{next.desc}</em></span>
+      <Icon name="arrow" class="icon-arrow" />
+    </a>
+  </div>
+)}

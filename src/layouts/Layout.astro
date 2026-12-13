@@ -1,0 +1,166 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/sora';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { site, certifications } from '../data/site.js';
+import { isPlaceholderUrl } from '../utils.js';
+
+const {
+  title = site.title,
+  description = site.description,
+  path = '/',
+  noindex = false,
+  ogImage = '/og.png',
+  crumbs = [], // [{ name, path }] → BreadcrumbList
+  faqItems = [], // [{ q, a }] → FAQPage
+} = Astro.props;
+
+const abs = (p) => new URL(p, site.url).href;
+const canonical = abs(path);
+const ogUrl = abs(ogImage);
+const personId = `${site.url}/#person`;
+const websiteId = `${site.url}/#website`;
+
+const sameAs = [site.linkedin, site.github].filter((u) => !isPlaceholderUrl(u));
+const graph = [
+  {
+    '@type': 'Person',
+    '@id': personId,
+    name: site.name,
+    url: site.url,
+    jobTitle: 'IT professional — infrastructure, Linux, DevOps and automation',
+    description: site.description,
+    address: { '@type': 'PostalAddress', addressCountry: 'PK' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Iqra National University' },
+    knowsLanguage: ['English', 'Urdu'],
+    knowsAbout: [
+      'IBM AIX', 'IBM Power', 'Linux', 'Red Hat Enterprise Linux', 'DevOps', 'Cloud computing', 'AWS',
+      'Podman', 'Docker', 'CI/CD', 'Prometheus', 'Grafana', 'Bash', 'Python', 'Infrastructure monitoring',
+    ],
+    ...(sameAs.length ? { sameAs } : {}),
+    ...(certifications.some((c) => c.url)
+      ? {
+          hasCredential: certifications
+            .filter((c) => c.url)
+            .map((c) => ({
+              '@type': 'EducationalOccupationalCredential',
+              name: c.name,
+              url: c.url,
+              credentialCategory: 'certificate',
+              recognizedBy: { '@type': 'Organization', name: c.issuer },
+            })),
+        }
+      : {}),
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: site.url,
+    name: site.name,
+    description: site.description,
+    inLanguage: 'en',
+    publisher: { '@id': personId },
+  },
+  {
+    '@type': path === '/' ? 'ProfilePage' : 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': personId },
+    ...(path === '/' ? { mainEntity: { '@id': personId } } : {}),
+    inLanguage: 'en',
+  },
+];
+if (crumbs.length) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      item: abs(c.path),
+    })),
+  });
+}
+if (faqItems.length) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#0c0d11" />
+    <meta name="color-scheme" content="dark light" />
+    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
+    {site.bingVerification && <meta name="msvalidate.01" content={site.bingVerification} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Usman Afzal — Engineering reliable systems. Automating what matters." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Apply the saved theme before first paint (dark by default). -->
+    <script is:inline>
+      (function () {
+        var t = 'dark';
+        try { var s = localStorage.getItem('theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'light' ? '#f6f3ee' : '#0c0d11');
+      })();
+    </script>
+
+    <!-- Enable motion styles only when the visitor has not asked for reduced motion.
+         If the animation script ever fails to load, motion is switched off after 4s
+         so content can never stay hidden. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('motion');
+          window.__motionGuard = setTimeout(function () { d.classList.remove('motion'); }, 4000);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/motion.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+---
+import SectionHead from './SectionHead.astro';
+import Icon from './Icon.astro';
+import StatusBadge from './StatusBadge.astro';
+import ArchDiagram from './ArchDiagram.astro';
+import ProjectVisual from './ProjectVisual.astro';
+import { projects } from '../data/projects.js';
+import { phify } from '../utils.js';
+
+const { mode = 'full' } = Astro.props; // 'full' (projects page) or 'featured' (home)
+const featured = projects.find((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
+---
+
+<section id="projects" class="section" aria-labelledby={mode === 'full' ? 'projects-title' : 'featured-title'}>
+  <div class="container">
+    {mode === 'full' ? (
+      <SectionHead
+        label="Projects"
+        title="Problems I’ve worked on, and what I’m building."
+        lead="One real-world project and three honest works in progress. Each status label tells you exactly what is finished and what is not."
+        tag="h1"
+      />
+    ) : (
+      <SectionHead
+        label="Featured project"
+        id="featured-title"
+        title="Replacing manual reporting with a live dashboard."
+      />
+    )}
+
+    <article class="card featured glow-border" data-reveal>
+      <div class="featured-copy">
+        <div class="tags">
+          <StatusBadge status={featured.status} />
+        </div>
+        <h3>{featured.title}</h3>
+        <p class="lead">{featured.summary}</p>
+
+        <dl class="pf">
+          <div><dt>Problem</dt><dd>{featured.problem}</dd></div>
+          <div><dt>Solution</dt><dd>{featured.solution}</dd></div>
+          <div><dt>My contribution</dt><dd set:html={phify(featured.contribution)} /></div>
+          <div><dt>Outcome</dt><dd set:html={phify(featured.outcome)} /></div>
+        </dl>
+
+        <div class="tags" aria-label="Technologies">
+          {featured.tech.map((t) => <span class="chip">{t}</span>)}
+        </div>
+
+        <div class="row-actions">
+          <a class="btn btn-primary" href={`/projects/${featured.slug}`}>Read the case study <Icon name="arrow" class="icon-arrow" /></a>
+          {featured.repo ? (
+            <a class="btn" href={featured.repo} target="_blank" rel="noopener noreferrer"><Icon name="github" /> Source on GitHub</a>
+          ) : (
+            <span class="btn is-disabled" aria-disabled="true" title="Add the repository URL in src/data/projects.js"><Icon name="github" /> GitHub link coming soon</span>
+          )}
+        </div>
+      </div>
+
+      <div class="featured-visual">
+        <ArchDiagram nodes={featured.flow} label={featured.flowLabel} />
+      </div>
+    </article>
+
+    {mode === 'full' ? (
+    <div class="project-grid" data-stagger>
+      {others.map((p) => (
+        <div data-item>
+          <article class="card pcard glow-border" data-tilt="6">
+            <ProjectVisual kind={p.visual} n={p.n} />
+            <div class="body">
+              <StatusBadge status={p.status} />
+              <h3><a class="stretch" href={`/projects/${p.slug}`}>{p.title}</a></h3>
+              <p>{p.summary}</p>
+              <div class="tags">
+                {p.tech.map((t) => <span class="chip" set:html={phify(t)} />)}
+              </div>
+              <span class="more">View case study <Icon name="arrow" /></span>
+            </div>
+          </article>
+        </div>
+      ))}
+    </div>
+    ) : (
+      <p class="more-link" data-reveal><a class="btn" href="/projects">View all projects <Icon name="arrow" class="icon-arrow" /></a></p>
+    )}
+  </div>
+</section>

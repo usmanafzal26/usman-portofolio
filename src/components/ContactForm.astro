@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site.js';
+const connected = Boolean(site.formAccessKey);
+---
+
+<div id="message" class="form-wrap">
+    <div class="card form-card" data-reveal>
+      <h2 id="form-title">Send me a message</h2>
+      <p class="form-lead">All fields are required. Your message is delivered straight to my email inbox.</p>
+
+      {!connected && (
+        <p class="dev-note">
+          <strong>Form not connected yet.</strong> Get a free access key at web3forms.com using the email that
+          should receive messages, then paste it into <code>formAccessKey</code> in <code>src/data/site.js</code>.
+          This notice disappears once a key is set.
+        </p>
+      )}
+
+      <form class="cform" data-contact-form data-key={site.formAccessKey} method="post" action="#">
+        <div class="field-row">
+          <div class="field">
+            <label for="first_name">First name <span aria-hidden="true">*</span></label>
+            <input id="first_name" name="first_name" type="text" autocomplete="given-name" required maxlength="60" />
+          </div>
+          <div class="field">
+            <label for="last_name">Last name <span aria-hidden="true">*</span></label>
+            <input id="last_name" name="last_name" type="text" autocomplete="family-name" required maxlength="60" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="subject">Subject <span aria-hidden="true">*</span></label>
+          <input id="subject" name="subject" type="text" required maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="message_body">Message <span aria-hidden="true">*</span></label>
+          <textarea id="message_body" name="message" rows="6" required minlength="10" maxlength="4000"></textarea>
+        </div>
+
+        <!-- spam trap: hidden from people, bots tend to tick it -->
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" type="submit"><span>Send message</span> <Icon name="send" /></button>
+          <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+        </div>
+        <p class="form-fine">Messages are sent through Web3Forms. I only use your details to reply to you.</p>
+      </form>
+    </div>
+</div>

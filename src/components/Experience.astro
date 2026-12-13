@@ -1,0 +1,30 @@
+---
+import SectionHead from './SectionHead.astro';
+import { experience } from '../data/site.js';
+---
+
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="container">
+    <SectionHead
+      label="Experience"
+      title="Where I’ve worked."
+      tag="h1"
+      lead="Hands-on roles across DevOps, technical support and system operations."
+    />
+
+    <ol class="timeline" data-stagger>
+      {experience.map((e) => (
+        <li data-item>
+          <article class="card t-item" data-kind={e.kind}>
+            <p class="t-period">{e.period}</p>
+            <h3>{e.title}</h3>
+            <p class="t-org">{e.org}</p>
+            <ul>
+              {e.points.map((p) => <li>{p}</li>)}
+            </ul>
+          </article>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
